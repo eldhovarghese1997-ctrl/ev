@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+.center-buttons .no {
+  left: 50%;
+  top: 50%;
+  transform: translate(20%, -50%);
+}
+
+
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Noto Sans Malayalam", Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+}
+
+h1, h2, p { color:#ff4d6d; text-align:center; }
+
+.btn {
+  padding: 12px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yesBtn { background:#ff4d6d; color:white; }
+
+#noBtn, .runaway {
+  background:white;
+  color:#ff4d6d;
+  position:absolute;
+}
+
+/* Popup */
+.popup {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+}
+
+.popup-content {
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  max-width:90%;
+  text-align:center;
+}
+
+img {
+  max-width:100%;
+  max-height:300px;
+  border-radius:15px;
+  margin-top:10px;
+}
+
+/* Hearts */
+.heart {
+  position:fixed;
+  font-size:24px;
+  animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  to { transform:translateY(-200px); opacity:0; }
+}
+
+/* Confetti */
+.confetti {
+  position:fixed;
+  width:10px;
+  height:10px;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform:translateY(100vh) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div >
+  <h1>Hey Wifey, Will you be my Valentine? 💖</h1>
+  <button class="btn" id="yesBtn">YES 💕</button>
+  <button class="btn" id="noBtn">NO 👊</button>
+</div>
+
+<!-- POPUP 1 -->
+<div class="popup" id="popup1">
+  <div class="popup-content">
+    <h2>അമ്പടി പുളുസൂ 😁</h2>
+    <button class="btn" onclick="openPopup2()">Proceed 💕</button>
+  </div>
+</div>
+
+<!-- POPUP 2 -->
+<div class="popup" id="popup2">
+  <div class="popup-content">
+
+    <!-- QUESTION AREA -->
+    <div id="questionArea">
+      <h2>Want to Proceed further? 😃</h2>
+      <button class="btn" id="popupYes">YES 💖</button>
+      <button class="btn runaway" id="popupNo">
+        ഇനി നോ പറയാൻ പറ്റൂലാ 😜
+      </button>
+    </div>
+
+    <!-- FINAL CONTENT (NO QUESTIONS HERE) -->
+    <div id="finalContent" style="display:none;">
+      <h2>Us 💞</h2>
+      <img src="https://i.postimg.cc/c4h2fRLH/Shalin-Eldho.jpg">
+      <p>Now and always, my Valentine ❤️</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const popup1 = document.getElementById("popup1");
+const popup2 = document.getElementById("popup2");
+const popupNo = document.getElementById("popupNo");
+const popupYes = document.getElementById("popupYes");
+const questionArea = document.getElementById("questionArea");
+const finalContent = document.getElementById("finalContent");
+
+function move(el) {
+  el.style.left = Math.random() * (window.innerWidth - el.offsetWidth) + "px";
+  el.style.top  = Math.random() * (window.innerHeight - el.offsetHeight) + "px";
+}
+
+noBtn.onmouseover = () => move(noBtn);
+document.getElementById("yesBtn").onclick = () => popup1.style.display = "flex";
+
+function openPopup2() {
+  popup1.style.display = "none";
+  popup2.style.display = "flex";
+}
+
+popupNo.onmouseover = () => move(popupNo);
+
+popupYes.onclick = () => {
+  questionArea.style.display = "none";   // 🔥 FIX
+  finalContent.style.display = "block";
+  hearts();
+  confetti();
+};
+
+function hearts() {
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.bottom = "0";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),40000);
+  },400);
+}
+
+function confetti() {
+  for(let i=0;i<100;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    c.style.background=["#ff4d6d","#ffd166","#06d6a0","#118ab2"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+</script>
+
+</body>
+</html>
